@@ -1,12 +1,2 @@
-
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<title>ספריית הסימולציות שלי</title>
-</head>
-<body>
-<h1>כימיה וביוכימיה</h1>
-<p>ספריית סימולציות אינטראקטיביות להוראה</p>
-</body>
-</html>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ספריית הסימולציות שלי</title><style>body{font-family:Arial,sans-serif;background:#f4f7fa;color:#23394b;margin:0}main{max-width:950px;margin:auto;padding:32px 20px}h1{font-size:clamp(24px,4vw,36px)}article{background:white;border:1px solid #d5dfe7;border-radius:12px;padding:20px;margin:16px 0}a,button{display:inline-block;font:inherit;padding:10px 16px;border:1px solid #326b91;border-radius:7px;margin:5px;text-decoration:none;cursor:pointer;background:white;color:#326b91}a{background:#326b91;color:white}small{display:block;color:#526675;overflow-wrap:anywhere}input{font:inherit;padding:12px;width:90%;max-width:400px;border:1px solid #b9c9d5;border-radius:8px}</style></head><body><main><h1>ספריית סימולציות להוראת כימיה וביוכימיה</h1><p>המחשות אינטראקטיביות להוראה וללמידה</p><input id="q" placeholder="חיפוש סימולציה" aria-label="חיפוש סימולציה"><p id="status" role="status">טוען את הספרייה...</p><section id="list"></section></main><script>
+const known={'enzyme-saturation.html':['רוויית האנזים','השפעת ריכוז הסובסטרט וריכוז האנזים על מהירות התגובה.']};let files=['enzyme-saturation.html'];const list=document.getElementById('list'),status=document.getElementById('status'),q=document.getElementById('q');function render(){list.replaceChildren();for(const f of files){const [title,desc]=known[f]||[f.split('/').pop().replace(/\.html$/i,'').replace(/[-_]/g,' '),''];if(!(title+' '+desc+' '+f).toLowerCase().includes(q.value.toLowerCase()))continue;const url=new URL(f,location.href).href;const card=document.createElement('article');const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='הפעלת הסימולציה';const b=document.createElement('button');b.textContent='העתקת כתובת';b.onclick=async()=>{try{await navigator.clipboard.writeText(url);b.textContent='הכתובת הועתקה'}catch{prompt('העתיקי את הכתובת:',url)}};const s=document.createElement('small');s.dir='ltr';s.textContent=url;card.append(h,p,a,b,s);list.append(card)}}q.addEventListener('input',render);render();fetch('https://api.github.com/repos/rachschool/chemistry-simulations/git/trees/main?recursive=1').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.tree))throw Error();files=d.tree.filter(x=>x.type==='blob'&&/\.html$/i.test(x.path)&&x.path!=='index.html').map(x=>x.path);status.textContent=files.length+' סימולציות בספרייה';render()}).catch(()=>{status.textContent='לא ניתן לרענן את רשימת הקבצים כרגע. מוצגת הסימולציה הידועה.'});</script></body></html>
